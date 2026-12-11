@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>학습 플래너 작성법 — 수준별 플래너 안내</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<style>:root{--theme:#5e9e6b;--theme-soft:#cfe3d2;--theme-pale:#e6efe4;--theme-deep:#44774f}
+:root{--cream:#f7f1e8;--paper:#fffdf9;--ink:#3b3a40;--line:#e6ddd0;--muted:#8a8580;
+--sans:'Noto Sans KR','Malgun Gothic','맑은 고딕',sans-serif;--serif:'Noto Serif KR','Nanum Myeongjo',serif;
+--l1:#e7963a;--l1p:#fbecd9;--l2:#3a86c2;--l2p:#e1ebf4;--l3:#8c78c0;--l3p:#ece8f5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.7}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:20;height:6px;background:linear-gradient(90deg,var(--theme) 0 78%,var(--theme-soft) 78% 100%)}
+header.head{max-width:1180px;margin:0 auto;padding:34px 28px 10px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.eyebrow{font-size:11px;letter-spacing:.32em;color:var(--muted);font-weight:700;text-transform:uppercase}
+header.head h1{font-family:var(--serif);font-weight:900;font-size:clamp(26px,3.4vw,42px);line-height:1.2;margin:6px 0 0}
+header.head h1 .num{color:var(--theme);margin-right:.25em}
+header.head .meta{font-size:12px;color:var(--muted)}
+.dots{display:flex;gap:7px;margin-top:12px}.dots i{width:9px;height:9px;border-radius:50%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:6px 28px 80px}
+.lead{background:var(--paper);border:1px solid #ebe2d5;border-left:6px solid var(--theme);border-radius:14px;padding:18px 22px;font-size:15.5px;margin:8px 0 6px}
+.lead b{color:var(--theme-deep)}
+section.sec{margin-top:42px;scroll-margin-top:24px}
+.sh{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--theme-soft);padding-bottom:6px;margin-bottom:16px}
+.sh .no{font-family:var(--serif);font-weight:900;font-size:28px;color:var(--theme)}
+.sh h2{margin:0;font-family:var(--serif);font-size:24px}
+.sh small{color:var(--muted);font-size:13px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.box{background:var(--paper);border:1px solid #ebe2d5;border-radius:14px;padding:16px 20px;font-size:14.5px}
+.box h3{margin:0 0 6px;font-size:16px}
+.box p{margin:0}
+.box ul{margin:4px 0 0;padding-left:18px}
+.ic{font-size:26px;line-height:1;display:block;margin-bottom:8px}
+/* 시간 vs 학습량 */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:0;align-items:stretch;margin-bottom:10px}
+.vs .bad,.vs .good{border-radius:12px;padding:12px 16px;font-size:14.5px}
+.vs .bad{background:#f4efe8;border:1px solid #e6ddd0;color:#7d766d}
+.vs .bad b{color:#b0485a}
+.vs .good{background:var(--theme-pale);border:1px solid var(--theme-soft)}
+.vs .good b{color:var(--theme-deep)}
+.vs .ar{display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--theme);font-weight:900}
+.vs .lab{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;margin-bottom:3px}
+.key{background:var(--ink);color:#fff;border-radius:14px;padding:18px 22px;margin:14px 0;font-size:15px}
+.key b{color:#f6d77a}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.four div{background:var(--paper);border:1px solid #ebe2d5;border-radius:12px;padding:12px 14px;font-size:13.5px}
+.four b{display:block;font-size:15px;color:var(--theme-deep)}
+/* 루틴 */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:st}
+.step{background:var(--paper);border:1px solid #ebe2d5;border-radius:14px;padding:16px 18px;position:relative;font-size:14px}
+.step::before{counter-increment:st;content:counter(st);position:absolute;top:-12px;left:16px;width:28px;height:28px;border-radius:50%;background:var(--theme);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+.step h3{margin:8px 0 4px;font-size:15.5px}
+.step .t{font-size:12px;color:var(--theme-deep);font-weight:800}
+.marks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.marks span{background:var(--paper);border:1px solid #ebe2d5;border-radius:20px;padding:5px 12px;font-size:13.5px}
+.marks b{font-size:15px;margin-right:4px}
+/* 진단 */
+.diag{background:var(--paper);border:2px solid var(--theme-soft);border-radius:16px;padding:18px 22px}
+.diag h3{margin:0 0 4px;font-size:17px}
+.diag label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed #ece3d6;cursor:pointer;font-size:14.5px}
+.diag label:last-of-type{border-bottom:0}
+.diag input{width:18px;height:18px;margin-top:3px;accent-color:var(--theme);flex:none}
+.res{margin-top:12px;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700;background:var(--theme-pale)}
+.res button{margin-left:8px}
+/* 단계 탭 */
+.ltabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.ltabs button{border:2px solid var(--c);background:var(--paper);color:var(--ink);border-radius:14px 14px 0 0;padding:10px 18px;font:800 15px var(--sans);cursor:pointer}
+.ltabs button small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.ltabs button.on{background:var(--c);color:#fff}.ltabs button.on small{color:#fff;opacity:.9}
+.lv{display:none;background:var(--paper);border:2px solid var(--c);border-radius:0 16px 16px 16px;padding:20px 22px}
+.lv.on{display:block}
+.lv h3{font-family:var(--serif);font-size:21px;margin:0 0 4px;color:var(--c)}
+.lv .who{font-size:14.5px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chips span{background:var(--p);color:var(--ink);border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700}
+.lv h4{font-size:14.5px;margin:18px 0 6px;color:var(--c)}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid #ebe2d5}
+table.pl{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--paper)}
+table.pl th{background:var(--c);color:#fff;text-align:left;padding:8px 10px;font-size:12.5px;white-space:nowrap}
+table.pl td{padding:8px 10px;border-bottom:1px solid #efe7db;vertical-align:top}
+table.pl td.m{text-align:center;font-weight:900;font-size:16px;white-space:nowrap}
+table.pl td.s{white-space:nowrap;font-weight:700}
+table.pl tr.sum td{background:var(--p);font-weight:700}
+.pri{display:inline-block;font-size:11px;font-weight:900;border-radius:6px;padding:0 6px;color:#fff;margin-right:4px}
+.pri.a{background:#b0485a}.pri.b{background:#e7963a}.pri.c{background:#a39d94}
+.rv{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:0 6px;background:var(--l3p);color:#64539a;margin-left:4px}
+.up{margin-top:16px;background:var(--p);border-radius:12px;padding:12px 16px;font-size:14px}
+.up b{color:var(--c)}
+.pbtn{margin-top:14px;border:0;background:var(--c);color:#fff;font:800 13.5px var(--sans);padding:9px 16px;border-radius:20px;cursor:pointer}
+button{font-family:var(--sans)}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:20px;padding:6px 13px;font:700 13px var(--sans);cursor:pointer;color:var(--ink)}
+/* 실수/팁 */
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mist div{background:var(--paper);border:1px solid #ebe2d5;border-radius:12px;padding:12px 16px;font-size:14px}
+.mist b{display:block;color:#b0485a;font-size:14.5px}
+.mist em{font-style:normal;color:var(--theme-deep);font-weight:700}
+.tip{background:#fff8ea;border:1px dashed #e7c37a;border-radius:12px;padding:14px 18px;font-size:14px;color:#5a4f40}
+.tip h3{margin:0 0 6px;font-size:15.5px;color:var(--ink)}
+.tip ul{margin:0;padding-left:18px}
+.tabs{position:sticky;bottom:0;z-index:20;background:rgba(247,241,232,.94);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.tabs a{flex:0 0 auto;font:700 12px var(--sans);text-decoration:none;padding:8px 14px;border-radius:8px;white-space:nowrap;color:var(--ink);background:var(--paper)}
+.tabs .index{background:var(--ink);color:#fff;letter-spacing:.18em;font-size:11px}
+.foot2{font-size:12px;color:var(--muted);margin-top:34px}
+.tpl{display:none}
+@media(max-width:700px){.wrap,header.head{padding-left:14px;padding-right:14px}.sh small{display:none}.sh h2{font-size:21px}.vs{grid-template-columns:minmax(0,1fr)}.vs .ar{transform:rotate(90deg);height:34px}}
+/* 인쇄: 선택한 단계의 빈 양식만 */
+@media print{
+ @page{size:A4;margin:12mm}
+ html,body{background:#fff}
+ body.printing>*:not(.tpl.go){display:none!important}
+ body.printing .tpl.go{display:block}
+ body:not(.printing) .tabs,body:not(.printing) .topbar{display:none}
+ .tpl h2{font-family:var(--serif);font-size:18px;margin:0 0 2px}
+ .tpl .sub{font-size:11px;color:#555;margin:0 0 8px}
+ .tpl table{border-collapse:collapse;width:100%;font-size:11px}
+ .tpl th,.tpl td{border:1px solid #888;padding:5px 6px;text-align:left;vertical-align:top}
+ .tpl th{background:#eee}
+ .tpl td{height:26px}
+ .tpl .row2{display:flex;gap:10px;margin-top:8px;font-size:11px}
+ .tpl .row2 div{flex:1;border:1px solid #888;padding:6px;min-height:52px}
+}
+</style></head><body id="top"><div class="topbar"></div>
+<header class="head"><div><div class="eyebrow">RESOURCE BOOK · 33 · STUDY PLANNER</div><h1><span class="num">33</span>학습 플래너 작성법 — 시간이 아니라 학습량으로</h1><div class="dots"><i style="background:#b0485a"></i><i style="background:#4f6fa8"></i><i style="background:#c2708f"></i><i style="background:#e08a6d"></i><i style="background:#e28fae"></i><i style="background:#5e9e6b"></i><i style="background:#3e9c9e"></i><i style="background:#3a86c2"></i><i style="background:#e7963a"></i><i style="background:#8c78c0"></i><i style="background:#cf6a3a"></i><i style="background:#9a6e50"></i><i style="background:#2f7462"></i></div></div><div class="meta">학생·교사용 안내 · 수준별 플래너 3단계 · 인쇄용 빈 양식 포함 · 2026년 12월 정리</div></header>
+<main class="wrap">
+<div class="lead">플래너는 <b>하루를 예쁘게 기록하는 공책</b>이 아니라, <b>계획하고 → 실행하고 → 점검하는 공부 습관</b>을 만드는 도구예요. 이 페이지에서는 플래너를 쓰는 이유, 가장 중요한 원칙인 <b>“시간이 아니라 학습량을 목표로”</b>, 그리고 지금 내 수준에 맞게 시작할 수 있는 <b>3단계 수준별 플래너</b>를 안내합니다.</div>
+
+<section class="sec" id="why"><div class="sh"><span class="no">01</span><h2>플래너를 쓰는 목적</h2><small>왜 써야 할까?</small></div>
+<div class="grid3">
+<div class="box"><span class="ic">🧭</span><h3>공부의 방향 잡기</h3><p>오늘 무엇을, 얼마나 해야 하는지 미리 정해 두면 책상에 앉아 “뭐부터 하지?” 고민하는 시간이 줄어요.</p></div>
+<div class="box"><span class="ic">🪞</span><h3>나를 객관적으로 보기</h3><p>계획과 실제 결과를 비교하면 내 공부 속도, 약한 과목, 자주 미루는 습관이 눈에 보여요. 이것이 <b>메타인지</b>의 출발점이에요.</p></div>
+<div class="box"><span class="ic">⚖️</span><h3>우선순위 정하기</h3><p>할 일이 많을수록 꼭 해야 할 것과 나중에 해도 되는 것을 나누는 힘이 필요해요. 플래너는 그 선택을 연습하는 곳이에요.</p></div>
+<div class="box"><span class="ic">✅</span><h3>성취감 쌓기</h3><p>끝낸 과제에 체크하는 작은 성공이 쌓이면 공부를 계속할 힘이 생겨요. 지난 기록은 “나도 할 수 있다”는 증거가 돼요.</p></div>
+<div class="box"><span class="ic">🔁</span><h3>자기주도학습 습관</h3><p>누가 시키지 않아도 스스로 계획하고 점검하는 습관은 시험 기간뿐 아니라 고3, 대학, 사회에서도 그대로 쓰여요.</p></div>
+<div class="box"><span class="ic">💬</span><h3>상담의 근거 자료</h3><p>선생님·부모님과 상담할 때 “열심히 했어요”가 아니라 기록을 보며 무엇이 잘 되고 무엇이 막혔는지 구체적으로 이야기할 수 있어요.</p></div>
+</div></section>
+
+<section class="sec" id="rule"><div class="sh"><span class="no">02</span><h2>핵심 원칙 — 시간이 아니라 학습량</h2><small>플래너 기록의 기준</small></div>
+<div class="key">플래너의 목표는 <b>“몇 시간 앉아 있었나”</b>가 아니라 <b>“무엇을 얼마나 해냈나”</b>예요. 시간은 <b>앉아 있던 기록</b>이고, 학습량은 <b>해낸 기록</b>입니다.</div>
+<div class="vs"><div class="bad"><span class="lab">✕ 시간 목표</span><b>국어 1시간</b> 공부하기</div><div class="ar">→</div><div class="good"><span class="lab">○ 학습량 목표</span><b>문학 문제집 p.48~55</b> 지문 3개 풀고 채점 · 틀린 선지 이유 정리</div></div>
+<div class="vs"><div class="bad"><span class="lab">✕ 시간 목표</span><b>수학 2시간</b> 공부하기</div><div class="ar">→</div><div class="good"><span class="lab">○ 학습량 목표</span><b>유형서 3단원 B단계 30문항</b> 풀기 · 틀린 문제 번호 표시 후 다시 풀기</div></div>
+<div class="vs"><div class="bad"><span class="lab">✕ 시간 목표</span><b>영어 단어 30분</b> 외우기</div><div class="ar">→</div><div class="good"><span class="lab">○ 학습량 목표</span><b>단어장 Day 12 (50개)</b> 암기 → 셀프 테스트 45개 이상 맞히기</div></div>
+<div class="grid2" style="margin-top:14px">
+<div class="box"><h3>왜 학습량이어야 할까?</h3><ul>
+<li><b>같은 1시간도 결과가 달라요.</b> 집중한 1시간과 휴대폰을 보며 보낸 1시간은 기록으로는 똑같아 보여요.</li>
+<li><b>끝이 분명해요.</b> “30문항”은 다 했는지 아닌지 바로 체크할 수 있어 성취감이 생겨요.</li>
+<li><b>내 속도를 알게 돼요.</b> 분량 기록이 쌓이면 “나는 수학 10문항에 약 25분”처럼 계획이 점점 정확해져요.</li>
+<li><b>빨리 끝내면 이득이에요.</b> 시간 목표는 일찍 끝내도 버텨야 하지만, 학습량 목표는 집중해서 끝내면 남은 시간이 내 것이 돼요.</li></ul></div>
+<div class="box"><h3>그럼 시간은 안 적나요?</h3><p>시간은 <b>목표가 아니라 참고 기록</b>으로만 써요. 2단계부터는 과제 옆에 <b>예상 시간 / 실제 시간</b>을 적어 두세요. 목표는 분량으로 세우고, 시간 기록은 “내가 얼마나 걸리는 사람인지”를 알아 다음 계획의 분량을 조절하는 데 씁니다.</p></div>
+</div>
+<h3 style="margin:22px 0 0;font-size:16px">좋은 학습량 목표의 4요소</h3>
+<div class="four"><div><b>① 과목·교재</b>무엇으로? <br>예) 수학 · 유형서</div><div><b>② 범위</b>어디부터 어디까지? <br>예) 3단원 B단계</div><div><b>③ 분량</b>몇 문항·몇 쪽·몇 개? <br>예) 30문항</div><div><b>④ 완료 기준</b>어떻게 되면 끝? <br>예) 채점 + 오답 다시 풀기</div></div>
+</section>
+
+<section class="sec" id="how"><div class="sh"><span class="no">03</span><h2>플래너 작성 루틴</h2><small>하루와 한 주의 흐름</small></div>
+<div class="steps">
+<div class="step"><span class="t">전날 밤 또는 아침 · 5분</span><h3>계획 쓰기</h3>내일 할 과제를 학습량으로 적어요. 처음에는 할 수 있을 것 같은 양의 <b>80%</b>만 적는 것이 좋아요.</div>
+<div class="step"><span class="t">공부하는 동안</span><h3>바로 체크하기</h3>과제 하나가 끝나면 그 자리에서 표시해요. 몰아서 체크하면 기록이 부정확해져요.</div>
+<div class="step"><span class="t">자기 전 · 3분</span><h3>하루 점검</h3>달성률을 계산하고, 못 한 과제는 <b>이유</b>와 <b>내일 어떻게 할지</b>를 한 줄로 적어요.</div>
+<div class="step"><span class="t">주말 · 10분</span><h3>주간 돌아보기</h3>한 주 달성률, 잘 된 과목과 밀린 과목을 보고 다음 주 분량을 조정해요.</div>
+</div>
+<div class="marks"><span><b>○</b>다 했음</span><span><b>△</b>일부만 (남은 양 적기 · 0.5개로 계산)</span><span><b>✕</b>못 했음 (이유 적기)</span><span><b>→</b>다른 날로 옮김 (옮긴 날짜 적기)</span></div>
+<div class="box" style="margin-top:12px"><b>하루 달성률</b> = (○ 개수 + △ 개수 × 0.5) ÷ 계획한 과제 수 × 100 &nbsp;·&nbsp; 예) 과제 5개 중 ○ 3, △ 1, ✕ 1 → (3 + 0.5) ÷ 5 = <b>70%</b></div>
+</section>
+
+<section class="sec" id="level"><div class="sh"><span class="no">04</span><h2>수준별 플래너</h2><small>지금 내 수준에서 시작해 한 단계씩</small></div>
+<div class="diag"><h3>🔎 내 단계 찾기</h3><p style="margin:0 0 6px;font-size:14px;color:#5b5862">나에게 해당하는 것에 모두 체크해 보세요.</p>
+<label><input type="checkbox" data-q="1"> 플래너를 2주 이상 꾸준히(일주일에 5일 이상) 써 본 적이 있다.</label>
+<label><input type="checkbox" data-q="2"> 할 일을 시간이 아니라 “교재·범위·분량”으로 적을 수 있다.</label>
+<label><input type="checkbox" data-q="3"> 하루 계획의 80% 이상을 해내는 날이 많다.</label>
+<label><input type="checkbox" data-q="4"> 일주일 단위로 과목별 목표를 세우고 주말에 점검한다.</label>
+<div class="res" id="dres">체크해 보면 추천 단계가 여기에 나와요.</div></div>
+
+<div class="ltabs" role="tablist">
+<button class="on" style="--c:var(--l1)" data-l="1" role="tab">1단계 · 시작 플래너<small>기록 습관 만들기</small></button>
+<button style="--c:var(--l2)" data-l="2" role="tab">2단계 · 성장 플래너<small>계획과 점검</small></button>
+<button style="--c:var(--l3)" data-l="3" role="tab">3단계 · 도전 플래너<small>전략과 자기주도</small></button>
+</div>
+
+<div class="lv on" id="lv1" style="--c:var(--l1);--p:var(--l1p)">
+<h3>1단계 · 시작 플래너</h3>
+<p class="who"><b>이런 학생에게</b> — 플래너를 처음 쓰거나, 며칠 쓰다가 멈춘 경험이 있는 학생</p>
+<div class="chips"><span>하루 과제 3개</span><span>과제는 꼭 분량으로</span><span>○△✕ 체크</span><span>한 줄 소감</span></div>
+<p style="margin:0;font-size:14.5px">목표는 <b>완벽한 계획</b>이 아니라 <b>매일 쓰는 습관</b>이에요. 과제는 3개만, 대신 “수학 공부”가 아니라 “개념서 2단원 예제 10문항”처럼 분량으로 적어요.</p>
+<h4>작성 예시</h4>
+<div class="tw"><table class="pl"><thead><tr><th>과목</th><th>오늘 할 일 (교재 · 범위 · 분량)</th><th>체크</th><th>메모</th></tr></thead><tbody>
+<tr><td class="s">수학</td><td>개념서 2단원 예제 10문항 풀고 채점</td><td class="m">○</td><td>8개 맞음</td></tr>
+<tr><td class="s">영어</td><td>단어장 Day 5 (40개) 외우고 셀프 테스트</td><td class="m">△</td><td>28개까지 · 나머지 내일 아침</td></tr>
+<tr><td class="s">국어</td><td>문학 지문 2개 풀고 채점</td><td class="m">✕</td><td>수행평가 준비로 못 함</td></tr>
+<tr class="sum"><td colspan="4">오늘 한 줄 — 단어는 생각보다 오래 걸렸다. 내일은 단어부터 먼저!</td></tr>
+</tbody></table></div>
+<div class="up"><b>2단계로 넘어가는 기준</b> — 2주 동안 <b>10일 이상</b> 기록했고, 과제를 모두 <b>분량으로</b> 적을 수 있게 되었을 때</div>
+<button class="pbtn" data-print="1">🖨 1단계 빈 양식 인쇄</button>
+</div>
+
+<div class="lv" id="lv2" style="--c:var(--l2);--p:var(--l2p)">
+<h3>2단계 · 성장 플래너</h3>
+<p class="who"><b>이런 학생에게</b> — 기록은 습관이 되었지만 계획을 자주 다 못 지키거나, 분량을 얼마나 잡아야 할지 감이 없는 학생</p>
+<div class="chips"><span>하루 과제 5~6개</span><span>예상 시간 / 실제 시간</span><span>하루 달성률</span><span>못 한 이유 → 내일 조정</span></div>
+<p style="margin:0;font-size:14.5px">목표는 분량으로 세우고, 시간은 옆에 <b>참고로</b> 적어요. 예상과 실제가 크게 다른 과제를 찾아 다음 날 분량을 고치는 것이 이 단계의 핵심이에요.</p>
+<h4>작성 예시</h4>
+<div class="tw"><table class="pl"><thead><tr><th>과목</th><th>학습 내용 (교재 · 범위 · 분량)</th><th>체크</th><th>예상 / 실제</th><th>메모 · 조정</th></tr></thead><tbody>
+<tr><td class="s">수학</td><td>유형서 3단원 B단계 1~20번 + 오답 다시 풀기</td><td class="m">○</td><td>50분 / 70분</td><td>B단계는 1문항 3분 이상 → 내일 15문항으로</td></tr>
+<tr><td class="s">영어</td><td>독해 교재 Unit 4 지문 3개 + 모르는 단어 정리</td><td class="m">○</td><td>40분 / 35분</td><td></td></tr>
+<tr><td class="s">국어</td><td>비문학 지문 2개 · 문단 요약 쓰기</td><td class="m">△</td><td>40분 / 30분</td><td>1개만 · 남은 1개 내일</td></tr>
+<tr><td class="s">통합과학</td><td>교과서 2단원 p.40~47 읽고 핵심 개념 5줄 정리</td><td class="m">○</td><td>30분 / 30분</td><td></td></tr>
+<tr><td class="s">영어</td><td>단어장 Day 13 (50개) 셀프 테스트 45개 이상</td><td class="m">✕</td><td>20분 / -</td><td>시간 부족 → 내일 등굣길</td></tr>
+<tr class="sum"><td colspan="5">달성률 (3 + 0.5) ÷ 5 = <b>70%</b> · 수학 분량을 줄이고 단어는 아침 시간으로 옮기기</td></tr>
+</tbody></table></div>
+<div class="up"><b>3단계로 넘어가는 기준</b> — 2주 <b>평균 달성률 80% 이상</b>이고, 못 한 과제를 스스로 다른 날로 옮겨 계획을 고칠 수 있을 때</div>
+<button class="pbtn" data-print="2">🖨 2단계 빈 양식 인쇄</button>
+</div>
+
+<div class="lv" id="lv3" style="--c:var(--l3);--p:var(--l3p)">
+<h3>3단계 · 도전 플래너</h3>
+<p class="who"><b>이런 학생에게</b> — 계획을 대체로 지키고, 시험·성적 목표가 분명해 스스로 전략을 세우고 싶은 학생</p>
+<div class="chips"><span>주간 목표 → 일일 분배</span><span>우선순위 A·B·C</span><span>복습 주기 1·3·7일</span><span>오답 관리</span><span>주간 분석</span></div>
+<p style="margin:0;font-size:14.5px">먼저 <b>한 주에 끝낼 학습량</b>을 과목별로 정하고 요일에 나눠요. 하루 과제에는 우선순위를 붙이고, 배운 내용은 <b>1일 · 3일 · 7일 뒤</b> 복습 과제로 다시 넣어요.</p>
+<h4>주간 목표와 분배 예시</h4>
+<div class="tw"><table class="pl"><thead><tr><th>과목</th><th>이번 주 목표량</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토·일</th><th>달성</th></tr></thead><tbody>
+<tr><td class="s">수학</td><td>유형서 3단원 B·C단계 90문항</td><td>15</td><td>15</td><td>15</td><td>15</td><td>15</td><td>15 + 오답</td><td>84 / 90</td></tr>
+<tr><td class="s">국어</td><td>비문학 지문 12개</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>12 / 12</td></tr>
+<tr><td class="s">영어</td><td>단어 Day 11~16 (300개) + 독해 Unit 4~5</td><td colspan="5">매일 단어 50개 + 독해 지문 2개</td><td>누적 테스트</td><td>280 / 300</td></tr>
+<tr class="sum"><td colspan="9">주간 분석 — 국어 100%, 수학 93%, 영어 93%. 수학 C단계는 하루 15문항이 많음 → 다음 주 B 10 + C 5로 조정</td></tr>
+</tbody></table></div>
+<h4>하루 플래너 예시</h4>
+<div class="tw"><table class="pl"><thead><tr><th>우선</th><th>학습 내용 (교재 · 범위 · 분량 · 완료 기준)</th><th>체크</th><th>예상 / 실제</th><th>메모</th></tr></thead><tbody>
+<tr><td><span class="pri a">A</span></td><td>수학 유형서 3단원 C단계 15문항 · 채점 · 오답노트 2개</td><td class="m">○</td><td>60 / 65분</td><td>오답 #7, #12</td></tr>
+<tr><td><span class="pri a">A</span></td><td>국어 비문학 지문 2개 · 구조도 그리기</td><td class="m">○</td><td>40 / 40분</td><td></td></tr>
+<tr><td><span class="pri b">B</span></td><td>영어 단어 Day 14 (50개) 테스트 45+ <span class="rv">복습 Day 13 · 1일차</span></td><td class="m">○</td><td>25 / 20분</td><td>47개</td></tr>
+<tr><td><span class="pri b">B</span></td><td>수학 지난주 오답 5문항 다시 풀기 <span class="rv">7일차 복습</span></td><td class="m">△</td><td>20 / 15분</td><td>3문항 · 2개 재오답 표시</td></tr>
+<tr><td><span class="pri c">C</span></td><td>통합사회 3단원 개념 정리 1쪽</td><td class="m">→</td><td>30 / -</td><td>토요일로 이동</td></tr>
+<tr class="sum"><td colspan="5">A 과제 100% · 전체 (3 + 0.5) ÷ 5 = <b>70%</b> · A를 먼저 끝내는 날은 전체가 조금 밀려도 괜찮아요</td></tr>
+</tbody></table></div>
+<div class="up"><b>이 단계의 점검 포인트</b> — <b>A 과제 달성률</b>을 먼저 보고, 복습 과제가 밀리지 않는지, 주간 목표량이 내 속도에 맞는지 매주 조정해요.</div>
+<button class="pbtn" data-print="3">🖨 3단계 빈 양식 인쇄</button>
+</div>
+</section>
+
+<section class="sec" id="mist"><div class="sh"><span class="no">05</span><h2>자주 하는 실수와 고치는 법</h2></div>
+<div class="mist">
+<div><b>처음부터 너무 많이 계획한다</b>3일 만에 지쳐서 그만두기 쉬워요. <em>→ 할 수 있는 양의 80%만 적고, 다 하면 추가로 더 해요.</em></div>
+<div><b>시간으로만 적는다</b>“수학 2시간”은 끝났는지 알 수 없어요. <em>→ 교재·범위·분량·완료 기준 4요소로 바꿔 적어요.</em></div>
+<div><b>못 한 과제를 지우거나 숨긴다</b>기록이 깨끗해 보여도 내 진짜 속도를 알 수 없어요. <em>→ ✕와 이유를 그대로 남기는 것이 점검의 재료예요.</em></div>
+<div><b>꾸미는 데 시간을 쓴다</b>플래너 꾸미기가 공부보다 길어지면 주객이 바뀐 거예요. <em>→ 하루 작성 시간은 5분 이내로.</em></div>
+<div><b>계획만 쓰고 점검을 안 한다</b>계획만으로는 다음 계획이 나아지지 않아요. <em>→ 자기 전 3분 점검, 주말 10분 돌아보기를 고정해요.</em></div>
+<div><b>단계를 너무 빨리 올린다</b>3단계 양식이 멋져 보여도 습관이 먼저예요. <em>→ 다음 단계 기준을 2주 동안 충족했을 때 올려요.</em></div>
+</div></section>
+
+<section class="sec" id="teacher"><div class="sh"><span class="no">06</span><h2>교사·상담 활용 팁</h2></div>
+<div class="tip"><h3>💬 플래너를 함께 볼 때 물어볼 질문</h3><ul>
+<li>“이번 주 계획한 양 중 얼마나 해냈니?” — 시간 대신 <b>달성률</b>로 대화를 시작해요.</li>
+<li>“못 한 이유는 양이 많아서였니, 시간이 없어서였니, 하기 싫어서였니?” — 이유에 따라 조정 방법이 달라요.</li>
+<li>“예상 시간과 실제 시간이 가장 많이 다른 과목은?” — 학생이 자기 속도를 스스로 발견하게 도와요.</li>
+<li>“다음 단계로 넘어갈 기준을 채웠니?” — 단계 상향은 학생과 함께 기준을 확인하고 정해요.</li></ul>
+<p style="margin:10px 0 0">기록의 양보다 <b>꾸준함과 점검</b>을 칭찬해 주세요. ✕가 많은 플래너도 이유가 적혀 있다면 잘 쓴 플래너예요.</p></div>
+<p class="foot2">관련 자료 — 19 자기주도학습·시간관리 상담가이드, 3 과목별 수능·내신 공부방법 가이드북. 예시의 교재·분량은 이해를 돕기 위한 것이니 학생 수준에 맞게 바꿔 쓰세요.</p>
+</section>
+</main>
+
+<!-- 인쇄용 빈 양식 -->
+<div class="tpl" id="tpl1"><h2>1단계 · 시작 플래너</h2><p class="sub">날짜 ____월 ____일 (____) · 과제는 3개, 꼭 분량으로 · ○ 다 함 △ 일부 ✕ 못 함</p>
+<table><thead><tr><th style="width:14%">과목</th><th>오늘 할 일 (교재 · 범위 · 분량)</th><th style="width:9%">체크</th><th style="width:24%">메모</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table>
+<div class="row2"><div>오늘 한 줄</div></div>
+<p class="sub" style="margin-top:16px">날짜 ____월 ____일 (____)</p>
+<table><thead><tr><th style="width:14%">과목</th><th>오늘 할 일 (교재 · 범위 · 분량)</th><th style="width:9%">체크</th><th style="width:24%">메모</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table>
+<div class="row2"><div>오늘 한 줄</div></div>
+<p class="sub" style="margin-top:16px">날짜 ____월 ____일 (____)</p>
+<table><thead><tr><th style="width:14%">과목</th><th>오늘 할 일 (교재 · 범위 · 분량)</th><th style="width:9%">체크</th><th style="width:24%">메모</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table>
+<div class="row2"><div>오늘 한 줄</div></div></div>
+
+<div class="tpl" id="tpl2"><h2>2단계 · 성장 플래너</h2><p class="sub">날짜 ____월 ____일 (____) · 목표는 분량으로, 시간은 참고로 · 달성률 = (○ + △×0.5) ÷ 계획 수</p>
+<table><thead><tr><th style="width:12%">과목</th><th>학습 내용 (교재 · 범위 · 분량)</th><th style="width:7%">체크</th><th style="width:14%">예상 / 실제</th><th style="width:24%">메모 · 조정</th></tr></thead><tbody>
+<tr><td></td><td></td><td></td><td>/</td><td></td></tr><tr><td></td><td></td><td></td><td>/</td><td></td></tr><tr><td></td><td></td><td></td><td>/</td><td></td></tr><tr><td></td><td></td><td></td><td>/</td><td></td></tr><tr><td></td><td></td><td></td><td>/</td><td></td></tr><tr><td></td><td></td><td></td><td>/</td><td></td></tr></tbody></table>
+<div class="row2"><div>달성률 ______ %</div><div>못 한 과제와 이유</div><div>내일 조정할 점</div></div>
+<p class="sub" style="margin-top:16px">날짜 ____월 ____일 (____)</p>
+<table><thead><tr><th style="width:12%">과목</th><th>학습 내용 (교재 · 범위 · 분량)</th><th style="width:7%">체크</th><th style="width:14%">예상 / 실제</th><th style="width:24%">메모 · 조정</th></tr></thead><tbody>
+<tr><td></td><td></td><td></td><td>/</td><td></td></tr><tr><td></td><td></td><td></td><td>/</td><td></td></tr><tr><td></td><td></td><td></td><td>/</td><td></td></tr><tr><td></td><td></td><td></td><td>/</td><td></td></tr><tr><td></td><td></td><td></td><td>/</td><td></td></tr><tr><td></td><td></td><td></td><td>/</td><td></td></tr></tbody></table>
+<div class="row2"><div>달성률 ______ %</div><div>못 한 과제와 이유</div><div>내일 조정할 점</div></div></div>
+
+<div class="tpl" id="tpl3"><h2>3단계 · 도전 플래너</h2><p class="sub">____월 ____주차 · 주간 목표량을 정하고 요일에 나누기 · 복습은 1·3·7일 뒤</p>
+<table><thead><tr><th style="width:11%">과목</th><th style="width:25%">이번 주 목표량</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토·일</th><th style="width:10%">달성</th></tr></thead><tbody>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>/</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>/</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>/</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>/</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>/</td></tr></tbody></table>
+<div class="row2"><div>주간 분석 (과목별 달성률)</div><div>다음 주 조정</div></div>
+<p class="sub" style="margin-top:16px">날짜 ____월 ____일 (____) · 우선순위 A 꼭 / B 가능하면 / C 여유 있으면</p>
+<table><thead><tr><th style="width:7%">우선</th><th>학습 내용 (교재 · 범위 · 분량 · 완료 기준)</th><th style="width:7%">체크</th><th style="width:13%">예상 / 실제</th><th style="width:20%">복습 · 메모</th></tr></thead><tbody>
+<tr><td></td><td></td><td></td><td>/</td><td></td></tr><tr><td></td><td></td><td></td><td>/</td><td></td></tr><tr><td></td><td></td><td></td><td>/</td><td></td></tr><tr><td></td><td></td><td></td><td>/</td><td></td></tr><tr><td></td><td></td><td></td><td>/</td><td></td></tr><tr><td></td><td></td><td></td><td>/</td><td></td></tr></tbody></table>
+<div class="row2"><div>A 과제 달성 ____ / ____</div><div>전체 달성률 ______ %</div><div>내일 복습할 내용</div></div></div>
+
+<nav class="tabs"><a class="index" href="index.html">INDEX</a><a href="#top">맨 위</a><a href="#why">01 목적</a><a href="#rule">02 학습량 원칙</a><a href="#how">03 작성 루틴</a><a href="#level" style="background:#5e9e6b;color:#fff">04 수준별 플래너</a><a href="#mist">05 실수</a><a href="#teacher">06 상담 팁</a><a href="19%20%EC%9E%90%EA%B8%B0%EC%A3%BC%EB%8F%84%ED%95%99%EC%8A%B5_%EC%8B%9C%EA%B0%84%EA%B4%80%EB%A6%AC_%EC%83%81%EB%8B%B4%EA%B0%80%EC%9D%B4%EB%93%9C.html">19 자기주도학습 →</a></nav>
+<script>
+(function(){
+const tabs=[...document.querySelectorAll('.ltabs button')];
+function show(l){tabs.forEach(b=>{const on=b.dataset.l==l;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ document.querySelectorAll('.lv').forEach(v=>v.classList.toggle('on',v.id==='lv'+l));}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.l)));
+const NAME={1:'1단계 · 시작 플래너',2:'2단계 · 성장 플래너',3:'3단계 · 도전 플래너'};
+const qs=[...document.querySelectorAll('.diag input')];
+function diag(){const c=q=>qs[q-1].checked;const n=qs.filter(x=>x.checked).length;
+ if(!n){document.getElementById('dres').textContent='체크해 보면 추천 단계가 여기에 나와요.';return;}
+ const l=(!c(1)||!c(2))?1:(c(3)&&c(4))?3:2;
+ const why={1:'꾸준히 쓰는 습관과 분량으로 적는 연습부터 시작해요.',2:'기록 습관이 있으니 계획과 실제를 비교하며 분량을 맞춰 가요.',3:'계획을 잘 지키고 있으니 주간 목표와 우선순위·복습 전략에 도전해요.'}[l];
+ const r=document.getElementById('dres');r.innerHTML='';r.append('추천: '+NAME[l]+' — '+why);
+ const b=document.createElement('button');b.className='btn';b.textContent='이 단계 보기 ↓';b.onclick=()=>{show(l);document.getElementById('lv'+l).scrollIntoView({behavior:'smooth',block:'start'})};r.append(b);}
+qs.forEach(x=>x.addEventListener('change',diag));
+document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tpl').forEach(t=>t.classList.toggle('go',t.id==='tpl'+b.dataset.print));
+ document.body.classList.add('printing');window.print();}));
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+})();
+</script>
+</body></html>
